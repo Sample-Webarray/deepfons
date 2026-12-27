@@ -107,8 +107,8 @@ const PROJECTS = [
     type: 'Service Platform Website Concept',
     tags: 'UX · Web Platform · Development',
     tag: 'Concept Design',
-    url: 'https://sample-webarray.github.io/cleaning-service-solution',
-    displayUrl: 'sample-webarray.github.io/cleaning-service-solution',
+    url: 'https://sample-webarray.github.io/cleaning-service-site',
+    displayUrl: 'sample-webarray.github.io/cleaning-service-site',
     img: `${BASE}assets/img/work-cleaning-service.jpg`,
     w: 1024,
     h: 494,
@@ -456,18 +456,28 @@ export default function Home({ onNavigateSection }) {
 
   return (
     <main id="top" tabIndex={-1} className="outline-none">
-      {/* 1. HERO (Full-bleed atmospheric background + Apple/Linear overlapping reveal choreography) */}
+      {/* 1. HERO (Apple-inspired centered editorial layout + Awwwards clip-path/blur/stagger choreography) */}
       <section
         ref={heroRef}
-        className="relative min-h-[90svh] lg:min-h-[96svh] flex items-end pt-[calc(var(--nav)+56px)] pb-12 md:pb-16 overflow-hidden bg-[#000000]"
+        className="relative min-h-[92svh] lg:min-h-[100svh] flex flex-col justify-between pt-[calc(var(--nav)+64px)] md:pt-[calc(var(--nav)+88px)] pb-8 md:pb-12 overflow-hidden bg-[#000000]"
         data-enter
         aria-labelledby="hero-h"
       >
-        {/* Full-bleed atmospheric background with scroll-linked parallax & initial settle */}
+        {/* Beat 0: Architectural canvas expands from framed inset + blur into full-bleed viewport */}
         <motion.div
-          initial={{ opacity: 0.35, scale: 1.09 }}
-          animate={{ opacity: 1, scale: 1.04 }}
-          transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+          initial={{
+            opacity: 0.3,
+            scale: 1.14,
+            filter: 'blur(10px)',
+            clipPath: 'inset(6% 10% 6% 10% round 20px)',
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1.03,
+            filter: 'blur(0px)',
+            clipPath: 'inset(0% 0% 0% 0% round 0px)',
+          }}
+          transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
           style={{ y: heroBgY, scale: heroBgScale }}
           className="pointer-events-none absolute inset-0 z-0 will-change-transform"
         >
@@ -485,41 +495,42 @@ export default function Home({ onNavigateSection }) {
           />
         </motion.div>
 
-        {/* Multi-stop editorial vignette for crisp typography contrast */}
+        {/* Radial & vertical Apple-style dark studio vignette */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/65 via-black/40 to-black"
+          className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.78)_75%,#000000_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/85 via-black/45 to-transparent"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/75 via-black/35 to-black"
         />
 
-        <div className="wrap relative z-10 w-full">
-          <div className="max-w-[940px] flex flex-col gap-6 md:gap-7">
+        {/* Centered Apple-style Typography Block */}
+        <div className="wrap relative z-10 w-full my-auto flex flex-col items-center text-center">
+          <div className="max-w-[820px] flex flex-col items-center">
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="hero__kicker"
+              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2.5 text-[14px] md:text-[16px] font-medium tracking-[-0.01em] text-[#f5f5f7] mb-4"
             >
-              <span className="dot" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ffffff]" aria-hidden="true" />
               Independent Digital Team
             </motion.p>
 
             <h1
               id="hero-h"
-              className="text-[clamp(42px,5.8vw,80px)] leading-[1.04] tracking-[-0.04em] font-semibold text-[#ffffff] m-0"
+              className="text-[clamp(44px,6.4vw,84px)] leading-[1.05] tracking-[-0.04em] font-semibold text-[#f5f5f7] m-0"
             >
               {['Designing digital', 'experiences with', 'absolute clarity.'].map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.06em]">
                   <motion.span
                     className="block will-change-transform"
-                    initial={{ y: '115%', opacity: 0 }}
-                    animate={{ y: '0%', opacity: 1 }}
+                    initial={{ y: '115%', opacity: 0, filter: 'blur(6px)' }}
+                    animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
                     transition={{
-                      duration: 0.85,
-                      delay: 0.16 + i * 0.08,
+                      duration: 0.9,
+                      delay: 0.24 + i * 0.09,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
@@ -530,24 +541,24 @@ export default function Home({ onNavigateSection }) {
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(18px,1.45vw,21px)] leading-[1.47] tracking-[-0.018em] text-[#ffffff]/80 max-w-[46ch] m-0"
+              initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.7, delay: 0.54, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-5 text-[clamp(18px,1.6vw,22px)] leading-[1.42] tracking-[-0.016em] text-[#a1a1a6] max-w-[46ch] m-0"
             >
               A focused team combining strategy, design and development to create thoughtful digital experiences for ambitious businesses.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
-              className="btn-row pt-1"
+              initial={{ opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.66, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-4 md:gap-6"
             >
               <a
                 href="#contact"
                 onClick={(e) => onNavigateSection(e, '#contact')}
-                className="btn btn--primary"
+                className="btn btn--primary !rounded-full !px-6 !h-11 !text-[15px] !font-medium"
               >
                 Start a Project
                 <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -558,25 +569,29 @@ export default function Home({ onNavigateSection }) {
               <a
                 href="#work"
                 onClick={(e) => onNavigateSection(e, '#work')}
-                className="btn btn--secondary"
+                className="inline-flex items-center gap-1.5 text-[16px] font-medium text-[#f5f5f7] hover:text-[#ffffff] hover:underline underline-offset-4 transition-colors px-2 py-2"
               >
                 View Our Work
+                <span aria-hidden="true" className="text-[18px] leading-none">›</span>
               </a>
             </motion.div>
-
-            <motion.dl
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.65, delay: 0.64, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[13px]"
-            >
-              <div className="flex items-center gap-3">
-                <dt className="text-[#a3a3a3] uppercase tracking-[0.06em] text-[11px] font-medium">Location</dt>
-                <dd className="text-[#ffffff] font-medium m-0">Based in India · Working worldwide</dd>
-              </div>
-              <span className="text-[#a3a3a3] hidden sm:inline">Scroll to explore ↓</span>
-            </motion.dl>
           </div>
+        </div>
+
+        {/* Bottom Metadata Bar */}
+        <div className="wrap relative z-10 w-full mt-12">
+          <motion.dl
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[13px]"
+          >
+            <div className="flex items-center gap-3">
+              <dt className="text-[#86868b] uppercase tracking-[0.06em] text-[11px] font-medium">Location</dt>
+              <dd className="text-[#f5f5f7] font-medium m-0">Based in India · Working worldwide</dd>
+            </div>
+            <span className="text-[#86868b] hidden sm:inline">Scroll to explore ↓</span>
+          </motion.dl>
         </div>
       </section>
 

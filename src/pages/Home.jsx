@@ -107,8 +107,8 @@ const PROJECTS = [
     type: 'Service Platform Website Concept',
     tags: 'UX · Web Platform · Development',
     tag: 'Concept Design',
-    url: 'https://sample-webarray.github.io/Cleaning-Service-solution',
-    displayUrl: 'sample-webarray.github.io/Cleaning-Service-solution',
+    url: 'https://sample-webarray.github.io/cleaning-service-solution',
+    displayUrl: 'sample-webarray.github.io/cleaning-service-solution',
     img: `${BASE}assets/img/work-cleaning-service.jpg`,
     w: 1024,
     h: 494,
@@ -373,6 +373,13 @@ export default function Home({ onNavigateSection }) {
   const [details, setDetails] = useState('');
   const [errors, setErrors] = useState({});
   const [formStatus, setFormStatus] = useState('');
+  const heroRef = useRef(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroBgY = useTransform(heroScroll, [0, 1], ['0%', '16%']);
+  const heroBgScale = useTransform(heroScroll, [0, 1], [1.04, 1.12]);
 
   useEffect(() => {
     let active = true;
@@ -449,110 +456,126 @@ export default function Home({ onNavigateSection }) {
 
   return (
     <main id="top" tabIndex={-1} className="outline-none">
-      {/* 1. HERO (choreographed post-loader entrance, crisp cubic-bezier) */}
-      <section className="hero hero--split" data-enter aria-labelledby="hero-h">
-        <div className="wrap">
-          <div className="hero-text grid hero-split">
-            <div className="hero-copy span-6">
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
-                className="hero__kicker"
-              >
-                <span className="dot" aria-hidden="true" />
-                Independent Digital Team
-              </motion.p>
+      {/* 1. HERO (Full-bleed atmospheric background + Apple/Linear overlapping reveal choreography) */}
+      <section
+        ref={heroRef}
+        className="relative min-h-[90svh] lg:min-h-[96svh] flex items-end pt-[calc(var(--nav)+56px)] pb-12 md:pb-16 overflow-hidden bg-[#000000]"
+        data-enter
+        aria-labelledby="hero-h"
+      >
+        {/* Full-bleed atmospheric background with scroll-linked parallax & initial settle */}
+        <motion.div
+          initial={{ opacity: 0.35, scale: 1.09 }}
+          animate={{ opacity: 1, scale: 1.04 }}
+          transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+          style={{ y: heroBgY, scale: heroBgScale }}
+          className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+        >
+          <img
+            src={`${BASE}assets/img/hero-studio.jpg`}
+            sizes="100vw"
+            width="896"
+            height="1200"
+            alt="Minimalist monochrome design studio interior with sculpted matte black aluminum desk object and fluted smoked glass"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-70"
+            data-source="custom"
+            data-subject="studio"
+          />
+        </motion.div>
 
-              <div className="overflow-hidden">
-                <motion.h1
-                  id="hero-h"
-                  initial={{ opacity: 0, y: 26, clipPath: 'inset(0 0 100% 0)' }}
-                  animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
-                  transition={{ duration: 0.78, delay: 0.16, ease: EASE }}
-                >
-                  Designing digital experiences with absolute clarity.
-                </motion.h1>
-              </div>
+        {/* Multi-stop editorial vignette for crisp typography contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/65 via-black/40 to-black"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/85 via-black/45 to-transparent"
+        />
 
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.28, ease: EASE }}
-                className="hero__lead"
-              >
-                A focused team combining strategy, design and development to create thoughtful digital experiences for ambitious businesses.
-              </motion.p>
+        <div className="wrap relative z-10 w-full">
+          <div className="max-w-[940px] flex flex-col gap-6 md:gap-7">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="hero__kicker"
+            >
+              <span className="dot" aria-hidden="true" />
+              Independent Digital Team
+            </motion.p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.38, ease: EASE }}
-                className="btn-row"
-              >
-                <a
-                  href="#contact"
-                  onClick={(e) => onNavigateSection(e, '#contact')}
-                  className="btn btn--primary"
-                >
-                  Start a Project
-                  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                    <path className="m-arrow__stem" d="M1 6h8" />
-                    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-                  </svg>
-                </a>
-                <a
-                  href="#work"
-                  onClick={(e) => onNavigateSection(e, '#work')}
-                  className="btn btn--secondary"
-                >
-                  View Our Work
-                </a>
-              </motion.div>
+            <h1
+              id="hero-h"
+              className="text-[clamp(42px,5.8vw,80px)] leading-[1.04] tracking-[-0.04em] font-semibold text-[#ffffff] m-0"
+            >
+              {['Designing digital', 'experiences with', 'absolute clarity.'].map((line, i) => (
+                <span key={line} className="block overflow-hidden pb-[0.06em]">
+                  <motion.span
+                    className="block will-change-transform"
+                    initial={{ y: '115%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.16 + i * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
-              <motion.dl
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.48, ease: EASE }}
-                className="hero-facts"
-              >
-                <div className="col-span-3">
-                  <dt>Location</dt>
-                  <dd>Based in India · Working worldwide</dd>
-                </div>
-              </motion.dl>
-            </div>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[clamp(18px,1.45vw,21px)] leading-[1.47] tracking-[-0.018em] text-[#ffffff]/80 max-w-[46ch] m-0"
+            >
+              A focused team combining strategy, design and development to create thoughtful digital experiences for ambitious businesses.
+            </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, scale: 1.04, clipPath: 'inset(0 0 12% 0)' }}
-              animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0% 0)' }}
-              transition={{ duration: 0.9, delay: 0.22, ease: EASE }}
-              className="hero-visual hero__media span-6 df-start-7"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
+              className="btn-row pt-1"
             >
-              <img
-                src={`${BASE}assets/img/hero-studio.jpg`}
-                sizes="(max-width: 1023px) 100vw, 60vw"
-                width="896"
-                height="1200"
-                alt="Minimalist monochrome design studio interior with sculpted matte black aluminum desk object and fluted smoked glass"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-full object-cover"
-                data-source="custom"
-                data-subject="studio"
-              />
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.54, ease: EASE }}
-                className="ly-float"
+              <a
+                href="#contact"
+                onClick={(e) => onNavigateSection(e, '#contact')}
+                className="btn btn--primary"
               >
-                <div className="ly-float__row">
-                  <span className="ly-live">Independent Digital Team</span>
-                </div>
-                <div className="ly-float__title">Based in India · Working worldwide</div>
-              </motion.div>
+                Start a Project
+                <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                  <path className="m-arrow__stem" d="M1 6h8" />
+                  <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+                </svg>
+              </a>
+              <a
+                href="#work"
+                onClick={(e) => onNavigateSection(e, '#work')}
+                className="btn btn--secondary"
+              >
+                View Our Work
+              </a>
             </motion.div>
+
+            <motion.dl
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.65, delay: 0.64, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-4 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[13px]"
+            >
+              <div className="flex items-center gap-3">
+                <dt className="text-[#a3a3a3] uppercase tracking-[0.06em] text-[11px] font-medium">Location</dt>
+                <dd className="text-[#ffffff] font-medium m-0">Based in India · Working worldwide</dd>
+              </div>
+              <span className="text-[#a3a3a3] hidden sm:inline">Scroll to explore ↓</span>
+            </motion.dl>
           </div>
         </div>
       </section>
@@ -815,8 +838,8 @@ export default function Home({ onNavigateSection }) {
         </div>
       </section>
 
-      {/* 7. WHY THIS TEAM */}
-      <section className="section section--flow ground-base relative overflow-hidden" aria-labelledby="why-h">
+      {/* 7. WHY THIS TEAM (Sticky Card Stack Scroll + Oversized Brand Mark) */}
+      <section className="section section--flow ground-base relative overflow-x-clip overflow-y-clip" aria-labelledby="why-h">
         <img
           src={`${BASE}deepfonswhiteicon.svg`}
           alt=""
@@ -825,27 +848,17 @@ export default function Home({ onNavigateSection }) {
         />
 
         <div className="wrap relative z-10">
-          <SectionHeadReveal className="section-head">
-            <h2 id="why-h">Why this team.</h2>
-          </SectionHeadReveal>
+          <div className="grid grid--top gap-y-10">
+            <div className="span-5 lg:sticky lg:top-[calc(var(--nav)+40px)] self-start flex flex-col gap-5" data-aos="fade-up">
+              <h2 id="why-h">Why this team.</h2>
+              <p className="t-lead text-[var(--muted)] max-w-[38ch]">
+                Direct access, deliberate pacing, and design and engineering working as one unit.
+              </p>
+            </div>
 
-          <div className="grid gap-y-8 relative z-10">
-            {TEAM_ADVANTAGES.map((item, idx) => (
-              <article
-                key={item.t}
-                data-aos="fade-up"
-                data-aos-delay={idx * 80}
-                className="span-3 card m-nolift p-6 justify-between gap-4 relative z-10 bg-[var(--card)]"
-              >
-                <div className="flex flex-col gap-2">
-                  <span className="text-[13px] font-medium tabular-nums text-[var(--muted)]">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="df-h3 text-[var(--ink)]">{item.t}</h3>
-                </div>
-                <p className="text-[16px] leading-[1.55] text-[var(--ink)]">{item.d}</p>
-              </article>
-            ))}
+            <div className="span-7 df-start-6 relative z-10">
+              <StackedClientDeck items={TEAM_ADVANTAGES} />
+            </div>
           </div>
         </div>
       </section>

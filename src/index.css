@@ -13,9 +13,32 @@
     color: #ffffff;
     font-family: var(--font-text);
     font-weight: 400;
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+  }
+
+  h2, .t-h2 {
+    font-size: clamp(30px, 3.6vw, 48px) !important;
+    line-height: 1.09 !important;
+    letter-spacing: -0.032em !important;
+    font-weight: 600 !important;
+  }
+
+  .t-lead {
+    font-size: clamp(18px, 1.4vw, 21px) !important;
+    line-height: 1.47 !important;
+    letter-spacing: -0.018em !important;
+  }
+
+  .df-h3 {
+    font-size: clamp(20px, 1.7vw, 24px) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.022em !important;
+    font-weight: 500 !important;
   }
 }
 

@@ -7,6 +7,7 @@ import AOS from 'aos';
 import Home from './pages/Home';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfConditions from './pages/TermsOfConditions';
+import logoSvg from './assets/deepfonscolor.svg';
 
 const NAV_LINKS = [
   { label: 'Work', id: '#work' },
@@ -140,7 +141,7 @@ export default function App() {
             aria-label="Deepfons home"
           >
             <img
-              src={`${import.meta.env.BASE_URL}deepfonscolor.svg`}
+              src={logoSvg}
               width="2048"
               height="393"
               alt="Deepfons"
@@ -305,7 +306,7 @@ export default function App() {
                   aria-label="Deepfons home"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}deepfonscolor.svg`}
+                    src={logoSvg}
                     width="2048"
                     height="393"
                     alt="Deepfons"

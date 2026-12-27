@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import AOS from 'aos';
 
-import Loader from './components/Loader';
 import Home from './pages/Home';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfConditions from './pages/TermsOfConditions';
@@ -26,9 +26,21 @@ const MOBILE_LINKS = [
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [loaderDone, setLoaderDone] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    AOS.init({
+      duration: 750,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+    });
+  }, []);
+
+  useEffect(() => {
+    AOS.refresh();
+  }, [location.pathname]);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -101,13 +113,11 @@ export default function App() {
 
   return (
     <>
-      <Loader onComplete={() => setLoaderDone(true)} />
-
       {/* Narrow Nvidia-style Navigation Bar (48px) */}
       <motion.header
-        initial={{ opacity: 0, y: -4 }}
+        initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: loaderDone ? 0 : 1.35, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
         className="nav"
       >
         <div className="wrap nav__bar">
@@ -130,7 +140,9 @@ export default function App() {
             aria-label="Deepfons home"
           >
             <img
-              src={`${import.meta.env.BASE_URL}deepfonswhite.svg`}
+              src={`${import.meta.env.BASE_URL}deepfonscolor.svg`}
+              width="2048"
+              height="393"
               alt="Deepfons"
             />
           </Link>
@@ -293,9 +305,11 @@ export default function App() {
                   aria-label="Deepfons home"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}deepfonswhite.svg`}
+                    src={`${import.meta.env.BASE_URL}deepfonscolor.svg`}
+                    width="2048"
+                    height="393"
                     alt="Deepfons"
-                    className="!h-9 md:!h-11 !w-auto object-contain block"
+                    className="footer__logo-img"
                   />
                 </Link>
                 <p className="footer__lede text-[var(--ink)]">

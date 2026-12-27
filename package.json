@@ -13,7 +13,9 @@
   },
   "dependencies": {
     "@fontsource/hanken-grotesk": "^5.0.1",
+    "@fontsource/sora": "^6.0.1",
     "@studio-freight/lenis": "^1.0.42",
+    "aos": "^2.3.4",
     "clsx": "^2.1.0",
     "framer-motion": "^11.0.3",
     "lucide-react": "^0.323.0",

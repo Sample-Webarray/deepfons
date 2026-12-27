@@ -50,14 +50,32 @@
 }
 
 .nav__logo img {
-  height: 34px !important;
+  height: 24px !important;
   width: auto !important;
+  aspect-ratio: 2048 / 393 !important;
+  object-fit: contain !important;
   display: block;
+  filter: brightness(0) invert(1);
 }
 
 @media (min-width: 1024px) {
   .nav__logo img {
-    height: 38px !important;
+    height: 26px !important;
+  }
+}
+
+.footer__logo-img {
+  height: 30px !important;
+  width: auto !important;
+  aspect-ratio: 2048 / 393 !important;
+  object-fit: contain !important;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 768px) {
+  .footer__logo-img {
+    height: 36px !important;
   }
 }
 

@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['"Sora"', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: {

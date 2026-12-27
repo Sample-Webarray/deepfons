@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import HeroGlobe from '../components/HeroGlobe';
 
 const BASE = import.meta.env.BASE_URL;
@@ -202,7 +202,7 @@ const BUDGET_OPTIONS = [
   { value: 'xlarge', label: '$50k+' },
 ];
 
-// Selective big-tech editorial section reveal (used only on section heads, not every item)
+// Selective big-tech editorial section reveal
 const SectionHeadReveal = ({ children, className = '' }) => (
   <motion.div
     initial={{ opacity: 0, y: 14 }}
@@ -214,6 +214,60 @@ const SectionHeadReveal = ({ children, className = '' }) => (
     {children}
   </motion.div>
 );
+
+/**
+ * Sticky card-stack item that subtly scales down as subsequent cards stack over it on scroll.
+ */
+function StackedClientCard({ item, idx, total, progress }) {
+  const start = idx / total;
+  const targetScale = 1 - (total - 1 - idx) * 0.025;
+  const scale = useTransform(progress, [start, 1], [1, targetScale]);
+
+  return (
+    <div
+      className="sticky"
+      style={{
+        top: `calc(var(--nav) + 28px + ${idx * 14}px)`,
+        zIndex: idx + 1,
+      }}
+    >
+      <motion.article
+        style={{ scale, transformOrigin: 'top center' }}
+        className="card m-nolift justify-between p-6 md:p-8 bg-[#141414] border border-[var(--line)] shadow-[0_-12px_32px_rgba(0,0,0,0.75)]"
+      >
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="df-h3 text-[var(--ink)]">{item.t}</h3>
+          <span className="text-[13px] font-medium tabular-nums text-[var(--muted)] shrink-0">
+            0{idx + 1} / 0{total}
+          </span>
+        </div>
+        <p className="text-[16px] leading-[1.6] text-[var(--muted)] mt-5 max-w-[46ch]">{item.d}</p>
+      </motion.article>
+    </div>
+  );
+}
+
+function StackedClientDeck({ items }) {
+  const deckRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: deckRef,
+    offset: ['start 75%', 'end end'],
+  });
+
+  return (
+    <div ref={deckRef} className="flex flex-col gap-6 pb-8">
+      {items.map((item, idx) => (
+        <StackedClientCard
+          key={item.t}
+          item={item}
+          idx={idx}
+          total={items.length}
+          progress={scrollYProgress}
+        />
+      ))}
+    </div>
+  );
+}
 
 const CustomSelect = ({ id, labelId, options, placeholder, value, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -289,8 +343,8 @@ const CustomSelect = ({ id, labelId, options, placeholder, value, onChange }) =>
                       setIsOpen(false);
                     }}
                     className={`w-full text-left px-3.5 py-2.5 text-[15px] flex items-center justify-between transition-colors ${isSelected
-                        ? 'bg-[var(--p-surface)] text-[var(--p-ink)] font-medium'
-                        : 'text-[var(--p-ink)] hover:bg-[var(--p-surface)]'
+                      ? 'bg-[var(--p-surface)] text-[var(--p-ink)] font-medium'
+                      : 'text-[var(--p-ink)] hover:bg-[var(--p-surface)]'
                       }`}
                   >
                     <span>{opt.label}</span>
@@ -403,35 +457,37 @@ export default function Home({ onNavigateSection }) {
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.95, ease: EASE }}
+                transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
                 className="hero__kicker"
               >
                 <span className="dot" aria-hidden="true" />
                 Independent Digital Team
               </motion.p>
 
-              <motion.h1
-                id="hero-h"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 1.02, ease: EASE }}
-              >
-                Designing digital experiences with absolute clarity.
-              </motion.h1>
+              <div className="overflow-hidden">
+                <motion.h1
+                  id="hero-h"
+                  initial={{ opacity: 0, y: 26, clipPath: 'inset(0 0 100% 0)' }}
+                  animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
+                  transition={{ duration: 0.78, delay: 0.16, ease: EASE }}
+                >
+                  Designing digital experiences with absolute clarity.
+                </motion.h1>
+              </div>
 
               <motion.p
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.12, ease: EASE }}
+                transition={{ duration: 0.6, delay: 0.28, ease: EASE }}
                 className="hero__lead"
               >
                 A focused team combining strategy, design and development to create thoughtful digital experiences for ambitious businesses.
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 1.2, ease: EASE }}
+                transition={{ duration: 0.55, delay: 0.38, ease: EASE }}
                 className="btn-row"
               >
                 <a
@@ -457,7 +513,7 @@ export default function Home({ onNavigateSection }) {
               <motion.dl
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 1.3, ease: EASE }}
+                transition={{ duration: 0.6, delay: 0.48, ease: EASE }}
                 className="hero-facts"
               >
                 <div className="col-span-3">
@@ -468,9 +524,9 @@ export default function Home({ onNavigateSection }) {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 1.03 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.98, ease: EASE }}
+              initial={{ opacity: 0, scale: 1.04, clipPath: 'inset(0 0 12% 0)' }}
+              animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0% 0)' }}
+              transition={{ duration: 0.9, delay: 0.22, ease: EASE }}
               className="hero-visual hero__media span-6 df-start-7"
             >
               <img
@@ -485,12 +541,17 @@ export default function Home({ onNavigateSection }) {
                 data-source="custom"
                 data-subject="studio"
               />
-              <div className="ly-float">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.54, ease: EASE }}
+                className="ly-float"
+              >
                 <div className="ly-float__row">
                   <span className="ly-live">Independent Digital Team</span>
                 </div>
                 <div className="ly-float__title">Based in India · Working worldwide</div>
-              </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
@@ -552,12 +613,14 @@ export default function Home({ onNavigateSection }) {
           </SectionHeadReveal>
 
           <div className="grid gap-y-8">
-            {PROJECTS.map((proj) => (
+            {PROJECTS.map((proj, idx) => (
               <a
                 key={proj.num}
                 href={proj.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-aos="fade-up"
+                data-aos-delay={idx * 90}
                 className="span-4 work-tile group"
               >
                 <div className="work-tile__media">
@@ -700,32 +763,20 @@ export default function Home({ onNavigateSection }) {
         </div>
       </section>
 
-      {/* 5. WHO WE WORK WITH */}
+      {/* 5. WHO WE WORK WITH (Sticky Card Stack Scroll) */}
       <section className="section section--flow ground-base" aria-labelledby="clients-h">
         <div className="wrap">
-          <SectionHeadReveal className="grid grid--top gap-y-6 mb-12">
-            <div className="span-6">
+          <div className="grid grid--top gap-y-10">
+            <div className="span-5 lg:sticky lg:top-[calc(var(--nav)+40px)] self-start flex flex-col gap-5" data-aos="fade-up">
               <h2 id="clients-h">Who we work with.</h2>
-            </div>
-            <div className="span-6 df-start-7">
-              <p className="t-lead text-[var(--ink)] max-w-[46ch]">
+              <p className="t-lead text-[var(--ink)] max-w-[40ch]">
                 We partner with ambitious teams who value design and technical craft. Our structure suits projects where direct communication and focused execution matter.
               </p>
             </div>
-          </SectionHeadReveal>
 
-          <div className="df-subgrid-5">
-            {CLIENT_TYPES.map((item, idx) => (
-              <article key={item.t} className="card m-nolift justify-between p-6">
-                <div className="flex flex-col gap-2.5">
-                  <span className="text-[13px] font-medium tabular-nums text-[var(--muted)]">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="df-h3 text-[var(--ink)]">{item.t}</h3>
-                </div>
-                <p className="text-[16px] leading-[1.55] text-[var(--ink)] mt-4">{item.d}</p>
-              </article>
-            ))}
+            <div className="span-7 df-start-6">
+              <StackedClientDeck items={CLIENT_TYPES} />
+            </div>
           </div>
         </div>
       </section>
@@ -746,6 +797,8 @@ export default function Home({ onNavigateSection }) {
               {PROCESS_STEPS.map((step, idx) => (
                 <li
                   key={step.title}
+                  data-aos="fade-up"
+                  data-aos-delay={idx * 70}
                   className="py-5 first:pt-0 border-b border-[var(--line)] grid grid-cols-1 sm:grid-cols-[100px_1fr] gap-2 sm:gap-5 items-baseline"
                 >
                   <span className="text-[13px] font-medium tabular-nums text-[var(--muted)]">
@@ -780,6 +833,8 @@ export default function Home({ onNavigateSection }) {
             {TEAM_ADVANTAGES.map((item, idx) => (
               <article
                 key={item.t}
+                data-aos="fade-up"
+                data-aos-delay={idx * 80}
                 className="span-3 card m-nolift p-6 justify-between gap-4 relative z-10 bg-[var(--card)]"
               >
                 <div className="flex flex-col gap-2">

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import HeroGlobe from '../components/HeroGlobe';
+import { SERVICES_DATA } from '../data/services';
 
 const BASE = import.meta.env.BASE_URL;
 const EASE = [0.22, 1, 0.36, 1];
@@ -790,6 +792,15 @@ export default function Home({ onNavigateSection }) {
                               ))}
                             </ul>
                           )}
+                          <div className="pt-3 border-t border-[var(--line)]">
+                            <Link
+                              to={`/services/${SERVICES_DATA.find((s) => s.id === service.id)?.slug || 'web-design'}`}
+                              className="inline-flex items-center gap-2 text-[14px] font-medium text-[#f5f5f7] hover:text-white hover:underline underline-offset-4 transition-colors"
+                            >
+                              <span>Explore {service.title}</span>
+                              <span aria-hidden="true">→</span>
+                            </Link>
+                          </div>
                         </div>
                       </motion.div>
                     )}

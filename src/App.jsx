@@ -4,8 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import AOS from 'aos';
 
 import Home from './pages/Home';
+import ServiceDetail from './pages/ServiceDetail';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfConditions from './pages/TermsOfConditions';
+import { SERVICES_DATA } from './data/services';
 
 const NAV_LINKS = [
   { label: 'Work', id: '#work' },
@@ -25,6 +27,8 @@ const MOBILE_LINKS = [
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -58,16 +62,19 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
+      if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        setDesktopServicesOpen(false);
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [mobileMenuOpen]);
+  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setMobileServicesOpen(false);
+    setDesktopServicesOpen(false);
     if (!location.state?.scrollTo) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
@@ -147,17 +154,93 @@ export default function App() {
           </Link>
 
           <nav className="nav__links" aria-label="Main">
-            {NAV_LINKS.map((item) => (
-              <div key={item.label} className="nav__item">
-                <a
-                  href={item.id}
-                  onClick={(e) => scrollToSection(e, item.id)}
-                  className="nav__link"
+            {NAV_LINKS.map((item) =>
+              item.label === 'Services' ? (
+                <div
+                  key={item.label}
+                  className="nav__item relative"
+                  onMouseEnter={() => setDesktopServicesOpen(true)}
+                  onMouseLeave={() => setDesktopServicesOpen(false)}
                 >
-                  {item.label}
-                </a>
-              </div>
-            ))}
+                  <button
+                    type="button"
+                    aria-expanded={desktopServicesOpen}
+                    aria-haspopup="true"
+                    onClick={() => setDesktopServicesOpen((prev) => !prev)}
+                    className="nav__link inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`text-[10px] transition-transform duration-200 ${desktopServicesOpen ? 'rotate-180' : ''}`}
+                    >
+                      ▾
+                    </span>
+                  </button>
+
+                  <AnimatePresence>
+                    {desktopServicesOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute left-0 top-full pt-2 z-50 w-[290px]"
+                      >
+                        <div className="rounded-[14px] bg-[#161617]/95 backdrop-blur-xl border border-white/10 shadow-[0_24px_48px_rgba(0,0,0,0.75)] p-2 flex flex-col gap-0.5">
+                          {SERVICES_DATA.map((svc) => (
+                            <Link
+                              key={svc.slug}
+                              to={`/services/${svc.slug}`}
+                              onClick={() => setDesktopServicesOpen(false)}
+                              className="flex items-start justify-between gap-3 px-3 py-2.5 rounded-[10px] hover:bg-white/[0.06] transition-colors group"
+                            >
+                              <div className="flex flex-col gap-0.5">
+                                <span className="text-[13px] font-medium text-[#f5f5f7] group-hover:text-white">
+                                  {svc.title}
+                                </span>
+                                <span className="text-[11px] text-[#86868b]">
+                                  {svc.tag}
+                                </span>
+                              </div>
+                              <span
+                                aria-hidden="true"
+                                className="text-[12px] text-[#86868b] group-hover:text-white mt-0.5"
+                              >
+                                →
+                              </span>
+                            </Link>
+                          ))}
+                          <div className="mt-1 pt-1.5 border-t border-white/10">
+                            <a
+                              href="#services"
+                              onClick={(e) => {
+                                setDesktopServicesOpen(false);
+                                scrollToSection(e, '#services');
+                              }}
+                              className="flex items-center justify-between px-3 py-2 rounded-[10px] text-[12px] text-[#a1a1a6] hover:text-white hover:bg-white/[0.05] transition-colors"
+                            >
+                              <span>All Capabilities Overview</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <div key={item.label} className="nav__item">
+                  <a
+                    href={item.id}
+                    onClick={(e) => scrollToSection(e, item.id)}
+                    className="nav__link"
+                  >
+                    {item.label}
+                  </a>
+                </div>
+              )
+            )}
           </nav>
 
           <div className="nav__right">
@@ -210,20 +293,68 @@ export default function App() {
             className="fixed inset-x-0 top-[var(--nav)] bottom-0 z-40 bg-[#000000] border-t border-[var(--line)] flex flex-col px-[var(--gut)] py-6 lg:hidden overflow-y-auto"
           >
             <nav className="flex flex-col" aria-label="Mobile navigation">
-              {MOBILE_LINKS.map((item, i) => (
-                <motion.a
-                  key={item.name}
-                  href={item.path}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.04 * i + 0.06, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  onClick={(e) => scrollToSection(e, item.path)}
-                  className="flex items-center justify-between min-h-[52px] border-b border-[var(--line)] text-[18px] font-medium text-[#ffffff] hover:text-[#a3a3a3] transition-colors"
-                >
-                  <span>{item.name}</span>
-                  <span aria-hidden="true" className="text-[#a3a3a3] text-[15px]">→</span>
-                </motion.a>
-              ))}
+              {MOBILE_LINKS.map((item, i) =>
+                item.name === 'Services' ? (
+                  <div key={item.name} className="border-b border-[var(--line)]">
+                    <button
+                      type="button"
+                      aria-expanded={mobileServicesOpen}
+                      onClick={() => setMobileServicesOpen((prev) => !prev)}
+                      className="w-full flex items-center justify-between min-h-[52px] text-[18px] font-medium text-[#ffffff] hover:text-[#a3a3a3] transition-colors cursor-pointer"
+                    >
+                      <span>Services</span>
+                      <span
+                        aria-hidden="true"
+                        className={`text-[#a3a3a3] text-[14px] transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`}
+                      >
+                        ▾
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {mobileServicesOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="flex flex-col pb-3 pl-3 gap-1">
+                            {SERVICES_DATA.map((svc) => (
+                              <Link
+                                key={svc.slug}
+                                to={`/services/${svc.slug}`}
+                                onClick={() => {
+                                  setMobileServicesOpen(false);
+                                  setMobileMenuOpen(false);
+                                }}
+                                className="flex items-center justify-between py-2.5 text-[15px] text-[#a1a1a6] hover:text-white transition-colors"
+                              >
+                                <span>{svc.num} · {svc.title}</span>
+                                <span aria-hidden="true" className="text-[13px]">→</span>
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <motion.a
+                    key={item.name}
+                    href={item.path}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.04 * i + 0.06, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={(e) => scrollToSection(e, item.path)}
+                    className="flex items-center justify-between min-h-[52px] border-b border-[var(--line)] text-[18px] font-medium text-[#ffffff] hover:text-[#a3a3a3] transition-colors"
+                  >
+                    <span>{item.name}</span>
+                    <span aria-hidden="true" className="text-[#a3a3a3] text-[15px]">→</span>
+                  </motion.a>
+                )
+              )}
             </nav>
 
             <div className="mt-7">
@@ -252,6 +383,7 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home onNavigateSection={scrollToSection} />} />
+        <Route path="/services/:slug" element={<ServiceDetail onNavigateSection={scrollToSection} />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-conditions" element={<TermsOfConditions />} />
       </Routes>

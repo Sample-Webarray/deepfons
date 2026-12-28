@@ -3,78 +3,120 @@ import { Link } from 'react-router-dom';
 
 const SECTIONS = [
   {
-    title: '1. Overview',
+    title: '1. Overview & Scope',
     body: [
-      'Deepfons ("we", "our", or "us") respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains what information we collect when you visit our website or submit a project enquiry, how we use it, and how you can request access or deletion of your data.',
+      'Deepfons ("we", "our", or "us") is an independent digital design and development studio based in India and working with clients worldwide. We respect your privacy and are committed to handling any personal or business information you share with us transparently and responsibly.',
+      'This Privacy Policy describes how we collect, use, store, protect, and delete information when you browse our website, submit a project enquiry, or communicate with our team directly via email.',
     ],
   },
   {
     title: '2. Information We Collect',
     body: [
-      'We only collect information that you voluntarily provide to us or that is technically required to serve the website:',
+      'We follow a strict data-minimisation approach and only collect information that is voluntarily submitted by you or technically necessary to deliver the website:',
     ],
     list: [
-      'Contact & Enquiry Details: When you submit our contact or project enquiry form, we collect your Name, Work Email, Company Name (optional), Service Interest, Estimated Budget Range, and Project Details.',
-      'Direct Communications: If you email us directly or communicate during discovery calls, we retain the correspondence necessary to respond to your request.',
-      'Basic Technical Logs: Our hosting provider may automatically log standard, non-identifying technical data such as browser type, device type, referring URL, and IP address for security and uptime reliability.',
+      'Contact & Project Enquiry Information: When you complete our enquiry form, we collect your Full Name, Work Email Address, Company or Organisation Name (optional), Selected Service, Estimated Budget Range, and Project Details.',
+      'Direct Email & Discovery Correspondence: If you write to us at deepfons@gmail.com or share briefs, documents, brand assets, or meeting notes during discovery discussions, we retain those communications to evaluate and deliver your project.',
+      'Client Onboarding & Operational Details: For active engagements, we may collect billing details, point-of-contact information, and temporary staging/CMS access credentials strictly required to perform agreed work.',
+      'Automated Technical & Server Logs: Our static site hosting infrastructure may automatically record basic, non-identifying request metadata such as browser type, operating system, referring page, date/time of access, and IP address for security, DDoS protection, and uptime reliability.',
     ],
     after: [
-      'We do not sell, rent, or trade your personal data, and we do not run third-party advertising trackers.',
+      'We never sell, rent, lease, or trade your personal information to data brokers, marketers, or third parties.',
     ],
   },
   {
-    title: '3. How We Use Your Information',
-    body: ['We use the information you provide strictly to:'],
+    title: '3. How & Why We Use Your Information',
+    body: ['We process the information you provide solely for legitimate studio and business purposes:'],
     list: [
-      'Review your project enquiry and reply within one business day.',
-      'Prepare project scopes, proposals, estimates, and timelines.',
-      'Communicate regarding ongoing design, development, or consulting work.',
-      'Maintain internal enquiry records and prevent spam or abuse.',
+      'To review your project requirements and respond to your enquiry within one business day.',
+      'To prepare tailored project proposals, scope definitions, timelines, and fixed-price estimates.',
+      'To manage active design, front-end development, CMS, and brand identity engagements.',
+      'To maintain accurate internal records, invoicing history, and legal or tax compliance.',
+      'To protect our contact form and infrastructure against automated spam, abuse, or security threats.',
     ],
   },
   {
-    title: '4. How Your Data Is Stored & Processed',
-    list: [
-      'Form submissions may be securely routed and stored in private productivity tools used by our team (such as Google Sheets via Google Apps Script and Gmail) strictly for enquiry management and client communication.',
-      'Access to enquiry records is restricted to authorised members of our core team.',
-      'We do not share your data with third parties except where required by trusted infrastructure providers (hosting and email delivery) or by applicable law.',
-    ],
-  },
-  {
-    title: '5. Cookies & Analytics',
-    list: [
-      'Our website is built to respect your privacy and does not use intrusive advertising cookies or cross-site tracking pixels.',
-      'If privacy-friendly, cookieless analytics are ever enabled, they are used solely to understand aggregate traffic patterns without identifying individual visitors.',
-    ],
-  },
-  {
-    title: '6. Data Retention',
+    title: '4. Lawful Basis for Processing',
     body: [
-      'We retain enquiry details only as long as necessary to evaluate a potential project, fulfill an active engagement, or comply with legal and accounting obligations.',
+      'Where applicable under international data protection frameworks (including the GDPR, UK GDPR, and India’s Digital Personal Data Protection Act), we rely on the following lawful bases:',
+    ],
+    list: [
+      'Consent: When you voluntarily submit our enquiry form or email us requesting a response.',
+      'Contractual Necessity: When processing is required to prepare a proposal at your request or fulfil an active service agreement.',
+      'Legitimate Interests: For maintaining reliable site security, preventing spam, and managing routine studio operations without overriding your privacy rights.',
+      'Legal Obligations: Where retention of invoices or business records is required by applicable tax or commercial law.',
     ],
   },
   {
-    title: '7. Your Rights',
-    body: ['Regardless of where you are located, you have the right to:'],
+    title: '5. Data Storage & Third-Party Infrastructure',
+    body: [
+      'We use trusted, widely adopted productivity and hosting tools to operate smoothly without running bloated tracking servers:',
+    ],
     list: [
-      'Request a copy of the personal data we hold about you.',
-      'Request correction of inaccurate information.',
-      'Request deletion of your enquiry data from our records at any time.',
+      'Enquiry Routing & Storage: Form submissions are transmitted securely and logged into private Google Sheets and Gmail accounts controlled by Deepfons for enquiry tracking and timely replies.',
+      'Static Hosting: The website is delivered through static web hosting infrastructure that serves pre-built files without maintaining a user-tracking database.',
+      'Access Controls: Only core team members directly involved in evaluating or delivering your project have access to enquiry records and shared project files.',
+    ],
+  },
+  {
+    title: '6. Cookies, Local Storage & Analytics',
+    list: [
+      'Our website does not deploy intrusive advertising cookies, retargeting pixels, or cross-site behavioural trackers.',
+      'Your browser may temporarily use standard functional storage solely for navigation state or scroll positioning during your visit.',
+      'If privacy-friendly, cookieless aggregate analytics are ever introduced, they will measure only non-identifying page views and performance without profiling individual visitors.',
+    ],
+  },
+  {
+    title: '7. Information Sharing & Disclosure',
+    body: [
+      'We treat your enquiries and project briefs as private. We only disclose information in strictly limited circumstances:',
+    ],
+    list: [
+      'With trusted infrastructure providers (such as email, cloud storage, or hosting services) acting on our behalf under their respective security and privacy safeguards.',
+      'With vetted specialist collaborators (such as copywriters or illustrators) only when required for an active project and subject to confidentiality.',
+      'When required to comply with a valid legal obligation, court order, or governmental request.',
+    ],
+  },
+  {
+    title: '8. International Data Transfers',
+    body: [
+      'Deepfons operates from India and works with clients across the United Kingdom, United States, Canada, Europe, and other regions. By submitting an enquiry or engaging our services, you acknowledge that your contact details and project correspondence may be processed in India and on global cloud infrastructure operated by our service providers.',
+    ],
+  },
+  {
+    title: '9. Data Security',
+    body: [
+      'We apply reasonable administrative and technical safeguards—including encrypted HTTPS transport, two-factor authentication on studio accounts, and restricted access to project sheets and repositories—to protect your information against unauthorised access, alteration, or loss. While no internet transmission can be guaranteed 100% secure, we promptly address any suspected security issue.',
+    ],
+  },
+  {
+    title: '10. Data Retention',
+    list: [
+      'Enquiry Records: Retained only as long as needed to respond to your request, follow up on potential collaboration, or maintain a concise enquiry log.',
+      'Client Project Records: Retained for the duration of the engagement and for a reasonable archival period thereafter to support maintenance, handover questions, or statutory accounting requirements.',
+      'Deletion on Request: You may ask us to erase your enquiry details at any time unless retention is strictly required by law.',
+    ],
+  },
+  {
+    title: '11. Your Privacy Rights',
+    body: ['Depending on your jurisdiction, and as a general standard for all our visitors, you have the right to:'],
+    list: [
+      'Access: Request confirmation and a copy of the personal data we hold about you.',
+      'Correction: Ask us to update or correct inaccurate or incomplete contact details.',
+      'Erasure: Request permanent deletion of your enquiry row and email correspondence from our records.',
+      'Restriction & Objection: Ask us to stop contacting you or limit how your details are used.',
+      'Withdrawal of Consent: Withdraw consent for future communications at any time.',
     ],
     after: [
-      'To exercise any of these rights, email us at deepfons@gmail.com and we will respond promptly.',
+      'To exercise any of these rights, please write to deepfons@gmail.com and we will verify and action your request promptly.',
     ],
   },
   {
-    title: '8. Third-Party Links',
-    body: [
-      'Our website may include links to external sites (such as live concept previews, GitHub, or social profiles). We are not responsible for the privacy practices or content of those external websites.',
-    ],
-  },
-  {
-    title: '9. Updates to This Policy',
-    body: [
-      'We may update this Privacy Policy from time to time as our studio evolves. Any changes will be posted on this page with an updated revision date.',
+    title: "12. Children's Privacy, External Links & Updates",
+    list: [
+      'Children: Our services are intended for businesses and adult professionals; we do not knowingly collect personal data from individuals under 18.',
+      'External Links: Our site links to external live concept previews and social platforms. Their privacy practices are governed by their own policies, not ours.',
+      'Policy Updates: We may revise this Privacy Policy periodically as our practices evolve. The updated date at the top of this page reflects the latest revision.',
     ],
   },
 ];
@@ -96,7 +138,7 @@ const PrivacyPolicy = () => {
           </Link>
         </div>
 
-        <article className="max-w-[760px]">
+        <article className="max-w-[780px]">
           <h1 className="mb-3">Privacy Policy</h1>
           <p className="!text-[15px] !text-[#525252] mb-10 pb-6 border-b border-black/15">
             Last Updated: December 2026 · Deepfons · Contact:{' '}

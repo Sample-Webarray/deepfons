@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
 import AOS from 'aos';
 
 import Home from './pages/Home';
@@ -183,31 +182,18 @@ export default function App() {
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                {mobileMenuOpen ? (
-                  <motion.span
-                    key="close"
-                    initial={{ opacity: 0, rotate: -45, scale: 0.85 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: 45, scale: 0.85 }}
-                    transition={{ duration: 0.16, ease: 'easeOut' }}
-                    className="inline-flex"
-                  >
-                    <X size={20} strokeWidth={1.75} aria-hidden="true" />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="open"
-                    initial={{ opacity: 0, rotate: 45, scale: 0.85 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: -45, scale: 0.85 }}
-                    transition={{ duration: 0.16, ease: 'easeOut' }}
-                    className="inline-flex"
-                  >
-                    <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              <span className="relative flex w-4 h-4 items-center justify-center" aria-hidden="true">
+                <motion.span
+                  animate={mobileMenuOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute w-4 h-[1.5px] bg-[#f5f5f7] rounded-full"
+                />
+                <motion.span
+                  animate={mobileMenuOpen ? { y: 0, rotate: -45 } : { y: 3.5, rotate: 0 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute w-4 h-[1.5px] bg-[#f5f5f7] rounded-full"
+                />
+              </span>
             </button>
           </div>
         </div>

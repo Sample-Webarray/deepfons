@@ -6,6 +6,9 @@ import { SERVICES_DATA } from '../data/services';
 
 const BASE = import.meta.env.BASE_URL;
 const EASE = [0.22, 1, 0.36, 1];
+const APPS_SCRIPT_URL =
+  import.meta.env.VITE_APPS_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbx761aYaGsaml-Y-5LUnX3X7b26XYLHrsc_uZEIQk98jgm2D_HfCFyCse5K8rQYaEGd1A/exec';
 
 const SERVICES = [
   {
@@ -375,6 +378,7 @@ export default function Home({ onNavigateSection }) {
   const [details, setDetails] = useState('');
   const [errors, setErrors] = useState({});
   const [formStatus, setFormStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const heroRef = useRef(null);
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
@@ -420,7 +424,10 @@ export default function Home({ onNavigateSection }) {
     });
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
     const nextErrors = {};
     if (!name.trim()) {
       nextErrors.name = 'Write your full name so we know who to reply to.';
@@ -436,16 +443,49 @@ export default function Home({ onNavigateSection }) {
 
     const errKeys = Object.keys(nextErrors);
     if (errKeys.length > 0) {
-      e.preventDefault();
       setFormStatus(`Please check ${errKeys.length} ${errKeys.length === 1 ? 'field' : 'fields'} highlighted above.`);
       const firstId = errKeys[0] === 'name' ? 'f-name' : errKeys[0] === 'email' ? 'f-email' : 'f-details';
       document.getElementById(firstId)?.focus();
       return;
     }
 
-    e.preventDefault();
     const serviceLabel = SERVICE_OPTIONS.find((o) => o.value === serviceType)?.label || 'Not specified';
     const budgetLabel = BUDGET_OPTIONS.find((o) => o.value === budget)?.label || 'Not specified';
+
+    if (APPS_SCRIPT_URL) {
+      try {
+        setIsSubmitting(true);
+        setFormStatus('Sending your enquiry…');
+
+        const payload = new URLSearchParams({
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim() || 'Not specified',
+          service: serviceLabel,
+          budget: budgetLabel,
+          details: details.trim(),
+        });
+
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload,
+        });
+
+        setName('');
+        setEmail('');
+        setCompany('');
+        setServiceType('');
+        setBudget('');
+        setDetails('');
+        setFormStatus('Thank you — your enquiry has been sent. We reply within one business day.');
+      } catch {
+        setFormStatus('Could not submit automatically. Please email us directly at hello@deepfons.studio.');
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
 
     const subject = encodeURIComponent(`Project Enquiry from ${name.trim()}${company.trim() ? ` (${company.trim()})` : ''}`);
     const body = encodeURIComponent(
@@ -1129,8 +1169,12 @@ export default function Home({ onNavigateSection }) {
                   <span className="text-[14px] text-[var(--muted)]">
                     We reply within one business day.
                   </span>
-                  <button type="submit" className="btn btn--primary w-full sm:w-auto">
-                    Send Enquiry
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn btn--primary w-full sm:w-auto disabled:opacity-60"
+                  >
+                    {isSubmitting ? 'Sending…' : 'Send Enquiry'}
                     <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                       <path className="m-arrow__stem" d="M1 6h8" />
                       <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />

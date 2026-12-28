@@ -480,7 +480,7 @@ export default function Home({ onNavigateSection }) {
         setDetails('');
         setFormStatus('Thank you — your enquiry has been sent. We reply within one business day.');
       } catch {
-        setFormStatus('Could not submit automatically. Please email us directly at hello@deepfons.studio.');
+        setFormStatus('Could not submit automatically. Please email us directly at deepfons@gmail.com.');
       } finally {
         setIsSubmitting(false);
       }
@@ -492,8 +492,8 @@ export default function Home({ onNavigateSection }) {
       `Name: ${name.trim()}\nWork email: ${email.trim()}\nCompany: ${company.trim() || 'Not specified'}\nService: ${serviceLabel}\nBudget range: ${budgetLabel}\n\nProject details:\n${details.trim()}`
     );
 
-    setFormStatus('Opening your email client to send the enquiry to hello@deepfons.studio.');
-    window.location.href = `mailto:hello@deepfons.studio?subject=${subject}&body=${body}`;
+    setFormStatus('Opening your email client to send the enquiry to deepfons@gmail.com.');
+    window.location.href = `mailto:deepfons@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -1046,8 +1046,8 @@ export default function Home({ onNavigateSection }) {
                 <div className="flex items-baseline gap-6">
                   <dt className="text-[13px] font-medium text-[var(--muted)] w-14">Email</dt>
                   <dd className="m-0">
-                    <a href="mailto:hello@deepfons.studio" className="link text-[16px]">
-                      hello@deepfons.studio
+                    <a href="mailto:deepfons@gmail.com" className="link text-[16px]">
+                      deepfons@gmail.com
                     </a>
                   </dd>
                 </div>
@@ -1056,7 +1056,7 @@ export default function Home({ onNavigateSection }) {
 
             <div className="span-6 df-start-7">
               <form
-                action="mailto:hello@deepfons.studio"
+                action="mailto:deepfons@gmail.com"
                 method="post"
                 encType="text/plain"
                 onSubmit={handleFormSubmit}

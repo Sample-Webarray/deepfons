@@ -444,6 +444,50 @@ h3.df-h3 {
   transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Light theme & Times New Roman typography strictly for Privacy & Terms pages */
+.legal-page {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  letter-spacing: 0;
+  line-height: 1.7;
+  --bg: #ffffff;
+  --ink: #1f1f1f;
+  --muted: #525252;
+  --line: rgba(0, 0, 0, 0.14);
+}
+
+.legal-page h1,
+.legal-page h2,
+.legal-page h3,
+.legal-page p,
+.legal-page li,
+.legal-page a {
+  font-family: "Times New Roman", Times, Georgia, serif !important;
+  letter-spacing: normal !important;
+}
+
+.legal-page h1 {
+  color: #000000 !important;
+  font-size: clamp(32px, 4vw, 46px) !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+}
+
+.legal-page h2 {
+  color: #000000 !important;
+  font-size: clamp(20px, 2.2vw, 24px) !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+}
+
+.legal-page p,
+.legal-page li {
+  color: #1f1f1f !important;
+  font-size: 17px !important;
+  line-height: 1.7 !important;
+}
+
 /* Custom accessible select dropdown */
 .df-select-menu {
   background: #1f1f1f;

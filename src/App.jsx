@@ -370,10 +370,10 @@ export default function App() {
             <div className="mt-auto pt-8 border-t border-[var(--line)] flex flex-col gap-2">
               <span className="t-label text-[#a3a3a3]">Studio</span>
               <a
-                href="mailto:hello@deepfons.com"
+                href="mailto:deepfons@gmail.com"
                 className="text-[16px] font-medium text-[#ffffff] hover:text-[#a3a3a3] transition-colors py-1"
               >
-                hello@deepfons.com
+                deepfons@gmail.com
               </a>
               <span className="text-[14px] text-[#a3a3a3]">Based in India · Working worldwide</span>
             </div>

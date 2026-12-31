@@ -906,11 +906,22 @@ export default function Home({ onNavigateSection }) {
 
       {/* 7. WHY THIS TEAM (Sticky Card Stack Scroll + Oversized Brand Mark) */}
       <section className="section section--flow ground-base relative overflow-x-clip overflow-y-clip" aria-labelledby="why-h">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 opacity-[0.03] z-0"
+          style={{
+            backgroundImage: `url("${BASE}deepfons_pattern_tile_FFFFFF.svg")`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '220px 220px',
+          }}
+        />
         <img
-          src={`${BASE}deepfonswhiteicon.svg`}
+          src={`${BASE}deepfons_icon_FFFFFF.svg`}
+          width="936"
+          height="936"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -left-24 -bottom-32 sm:-left-32 sm:-bottom-44 lg:-left-40 lg:-bottom-56 w-[620px] sm:w-[820px] lg:w-[1080px] h-auto opacity-[0.045] z-0"
+          className="pointer-events-none select-none absolute -left-24 -bottom-32 sm:-left-32 sm:-bottom-44 lg:-left-40 lg:-bottom-56 w-[620px] sm:w-[820px] lg:w-[1080px] h-auto opacity-[0.05] z-0"
         />
 
         <div className="wrap relative z-10">

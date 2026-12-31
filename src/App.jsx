@@ -146,9 +146,9 @@ export default function App() {
             aria-label="Deepfons home"
           >
             <img
-              src={`${import.meta.env.BASE_URL}logoMain.svg`}
-              width="2048"
-              height="393"
+              src={`${import.meta.env.BASE_URL}deepfons_logo_horizontal_FFFFFF.svg`}
+              width="2674"
+              height="936"
               alt="Deepfons"
             />
           </Link>
@@ -423,9 +423,9 @@ export default function App() {
                   aria-label="Deepfons home"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}logoMain.svg`}
-                    width="2048"
-                    height="393"
+                    src={`${import.meta.env.BASE_URL}deepfons_logo_horizontal_FFFFFF.svg`}
+                    width="2674"
+                    height="936"
                     alt="Deepfons"
                     className="footer__logo-img"
                   />

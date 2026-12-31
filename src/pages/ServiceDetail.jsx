@@ -105,6 +105,15 @@ export default function ServiceDetail({ onNavigateSection }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/75 via-black/35 to-black"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 z-[2] opacity-[0.03]"
+          style={{
+            backgroundImage: `url("${BASE}deepfons_pattern_tile_FFFFFF.svg")`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '200px 200px',
+          }}
+        />
 
         <div className="wrap relative z-10 w-full my-auto flex flex-col items-center text-center">
           <div className="max-w-[820px] flex flex-col items-center">

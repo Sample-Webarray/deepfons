@@ -389,8 +389,17 @@ export default function App() {
       </Routes>
 
       {/* Footer (footer-dark · ground-inverse) */}
-      <footer className="footer closing closing--flow footer--dark ground-inverse" aria-label="Footer">
-        <div className="wrap">
+      <footer className="footer closing closing--flow footer--dark ground-inverse relative overflow-hidden" aria-label="Footer">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 opacity-[0.02] z-0"
+          style={{
+            backgroundImage: `url("${import.meta.env.BASE_URL}deepfons_pattern_tile_FFFFFF.svg")`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '220px 220px',
+          }}
+        />
+        <div className="wrap relative z-10">
           <div className="closing__cta close--type">
             <div className="section-head--split">
               <div>

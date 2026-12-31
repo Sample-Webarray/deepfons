@@ -546,6 +546,15 @@ export default function Home({ onNavigateSection }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/75 via-black/35 to-black"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 z-[2] opacity-[0.03]"
+          style={{
+            backgroundImage: `url("${BASE}deepfons_pattern_tile_FFFFFF.svg")`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '200px 200px',
+          }}
+        />
 
         {/* Centered Apple-style Typography Block */}
         <div className="wrap relative z-10 w-full my-auto flex flex-col items-center text-center">
@@ -1041,8 +1050,17 @@ export default function Home({ onNavigateSection }) {
       </section>
 
       {/* 10. CONTACT SECTION */}
-      <section id="contact" className="section section--flow ground-surface" aria-labelledby="contact-h">
-        <div className="wrap">
+      <section id="contact" className="section section--flow ground-surface relative overflow-hidden" aria-labelledby="contact-h">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 opacity-[0.025] z-0"
+          style={{
+            backgroundImage: `url("${BASE}deepfons_pattern_tile_FFFFFF.svg")`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '220px 220px',
+          }}
+        />
+        <div className="wrap relative z-10">
           <p className="t-label text-[var(--muted)] mb-4">05 · Contact</p>
           <div className="grid grid--top gap-y-12">
             <SectionHeadReveal className="span-6 stack-5">
